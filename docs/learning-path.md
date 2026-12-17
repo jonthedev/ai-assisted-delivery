@@ -4,11 +4,15 @@ A reading order through the docs, starting from Zed and z.ai. The same stages ap
 
 ## Stage 1: orient
 
-- [ ] Zed AI overview, the map of agents, model access and features: https://zed.dev/docs/ai/overview.md
-- [ ] Zed AI quick start: https://zed.dev/docs/ai/quick-start.md
-- [ ] z.ai quick start: https://docs.z.ai/guides/overview/quick-start.md
+Notes: `notes/stage-1-orient/`
+
+- [x] Zed AI overview, the map of agents, model access and features: https://zed.dev/docs/ai/overview.md
+- [x] Zed AI quick start: https://zed.dev/docs/ai/quick-start.md
+- [x] z.ai quick start: https://docs.z.ai/guides/overview/quick-start.md 
 
 ## Stage 2: connect the model to the editor
+
+Notes: `notes/stage-2-connect-model-to-editor/`
 
 - [ ] Zed API access and OpenAI compatible endpoints: https://zed.dev/docs/ai/use-api-access.md
 - [ ] GLM Coding Plan overview and quick start: https://docs.z.ai/devpack/overview.md and https://docs.z.ai/devpack/quick-start.md
@@ -16,6 +20,8 @@ A reading order through the docs, starting from Zed and z.ai. The same stages ap
 - [ ] Wire the endpoint into Zed and note the exact settings that worked
 
 ## Stage 3: control the agent
+
+Notes: `notes/stage-3-control-agent/`
 
 - [ ] Instructions and AGENTS.md wiring: https://zed.dev/docs/ai/instructions.md
 - [ ] Profiles: https://zed.dev/docs/ai/agent-profiles.md
@@ -25,11 +31,15 @@ A reading order through the docs, starting from Zed and z.ai. The same stages ap
 
 ## Stage 4: extend
 
+Notes: `notes/stage-4-extend/`
+
 - [ ] Skills: https://zed.dev/docs/ai/skills.md
 - [ ] MCP: https://zed.dev/docs/ai/mcp.md
 - [ ] Try one MCP server from the z.ai list in mcp.md
 
 ## Stage 5: go deeper
+
+Notes: `notes/stage-5-go-deeper/`
 
 - [ ] Function calling: https://docs.z.ai/guides/capabilities/function-calling.md
 - [ ] Structured output: https://docs.z.ai/guides/capabilities/struct-output.md
