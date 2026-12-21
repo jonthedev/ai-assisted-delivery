@@ -1,8 +1,8 @@
 # AGENTS.md template — web platforms & APIs
 
-A principles-first starter for any web application or API project. Copy into the repo root as `AGENTS.md`, fill the brackets, delete what doesn't apply. 
+A principles-first starter for any web application or API project. For most projects, copy the matching scenario from `templates/` — [SaaS web app](templates/saas-web-app.md), [API service](templates/api-service.md), [frontend app](templates/frontend-app.md) — straight into the repo root as `AGENTS.md`; they are standalone-complete.
 
-Scenario-ready versions — [SaaS web app](templates/saas-web-app.md), [API service](templates/api-service.md), [frontend app](templates/frontend-app.md) — live in `templates/`; copy one of those instead if it matches, they are standalone-complete.
+This file is the assembly guide: the base sections, why they exist, and how to fill them when no scenario fits. Copy it into the repo root as `AGENTS.md`, fill the brackets, delete what doesn't apply. The scenarios in `templates/` are the maintained copies — if this page and a scenario disagree, the scenario wins.
 
 Two rules keep the file useful:
 
@@ -92,5 +92,5 @@ Source: [agents.md](https://agents.md/)
 
 - **Criticality line** — sets review depth for everything below; a regulated platform earns stricter sections than an internal tool.
 - **Commands** — real commands only; agents run them verbatim. Add migration and codegen commands as they exist.
-- **Brackets** — replace with the stack's specifics; delete sections that don't apply (a pure API drops the frontend section).
+- **Brackets** — replace with the stack's specifics; delete sections that don't apply (for example, a pure API drops the frontend section).
 - **Splitting later** — if the file grows past ~100 lines, keep `AGENTS.md` at the root as principles + commands and add nested `AGENTS.md` files per service or package; agents automatically read the nearest file, so the closest one wins.

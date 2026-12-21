@@ -9,7 +9,9 @@ A collection of links and notes on AI assisted software development. The tools c
 1. **Pick the closest scenario** in [templates/](templates/) and copy it to the project root as `AGENTS.md`. Nothing fits? Assemble one from [AGENTS-TEMPLATE.md](AGENTS-TEMPLATE.md).
 2. **Fill the brackets** — the one-liner, real commands, stack specifics. Agents run commands verbatim; nothing guessed.
 3. **Delete what doesn't apply.** For example: a pure API drops the frontend section, and an internal tool may relax the compliance language.
-4. **Let the project rewrite the file.** Every decision that generalizes — the ORM, the error envelope, the deploy flow — replaces or narrows a generic rule. If it lives only in conversation, it's lost by the next thread.
+4. **Record decisions in the file.** Anything settled in conversation that will matter later gets written into the project's AGENTS.md. 
+For example: building a CRM and settling on an ORM? The generic placeholder becomes "use Drizzle for all DB access, migrations via `pnpm db:migrate`". 
+Adding an API integration? The correct base URL goes in the file too. Conversation doesn't carry over between threads; the file does.
 5. **Keep mechanical style in tooling.** If a linter, formatter, or CI job can check a rule, it doesn't belong in the file.
 6. **Promote scars upstream.** When a rule exists because something broke, decide: project-specific stays in the project; universal goes back into AGENTS-TEMPLATE.md so the next project inherits it.
 

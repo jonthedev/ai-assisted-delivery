@@ -12,6 +12,7 @@
 
 - Every change lands through human review. Optimize for reviewability: small, focused diffs — no drive-by rewrites.
 - Never guess: verify against the actual code, docs, and dependency versions in this repo. State uncertainty explicitly instead of inventing an answer.
+- Smallest change that solves the problem. Drive-by refactors get reviewed separately, not smuggled in.
 - Use the design system and component library before building custom UI; one-off styling is reviewed as tech debt.
 - Boring, proven patterns win. Whoever debugs a failure may not be whoever wrote the code.
 

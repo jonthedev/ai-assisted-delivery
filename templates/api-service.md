@@ -14,7 +14,9 @@
 - The API contract is the product. Contract-first: the schema (OpenAPI or equivalent) is agreed before handler code exists, and clients consume generated typed clients — never hand-rolled HTTP calls.
 - Every change lands through human review. Optimize for reviewability: small, focused diffs — no drive-by rewrites.
 - Never guess: verify against the actual code, docs, and dependency versions in this repo. State uncertainty explicitly instead of inventing an answer.
+- Reliability over cleverness: boring, proven patterns win. Whoever debugs a failure may not be whoever wrote the code.
 - Validate at every boundary. Never trust client input, webhooks, third-party responses, or env config — parse, don't assume.
+- Smallest change that solves the problem. Drive-by refactors get reviewed separately, not smuggled in.
 - Backward compatibility is a feature: breaking an API contract, schema, or job input format is a decision, never an accident.
 
 ## Architecture
