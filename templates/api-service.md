@@ -1,0 +1,59 @@
+# AGENTS.md
+
+<One-liner: what this service does, who consumes it, criticality (internal / public / regulated).>
+
+## Commands
+
+- Install: `pnpm install` · Dev: `pnpm dev`
+- Test: `pnpm test` (single: `pnpm test -- <pattern>`)
+- Lint: `pnpm lint` · Typecheck: `pnpm typecheck`
+- DB migrate: `<command>` · Contract/codegen: `<command>`
+
+## Principles
+
+- The API contract is the product. Contract-first: the schema (OpenAPI or equivalent) is agreed before handler code exists, and clients consume generated typed clients — never hand-rolled HTTP calls.
+- Every change lands through human review. Optimize for reviewability: small, focused diffs — no drive-by rewrites.
+- Never guess: verify against the actual code, docs, and dependency versions in this repo. State uncertainty explicitly instead of inventing an answer.
+- Validate at every boundary. Never trust client input, webhooks, third-party responses, or env config — parse, don't assume.
+- Backward compatibility is a feature: breaking an API contract, schema, or job input format is a decision, never an accident.
+
+## Architecture
+
+- <Where handlers, services, and data access live for this framework.>
+- Handlers stay thin: parse input, call a service, respond. Business logic and data access never mix in the handler layer.
+- Authn/authz checks run on every handler. Middleware is not a substitute for the check at the boundary.
+
+## API design
+
+- Consistent resource naming, status codes, and error shape across every endpoint — <link the error envelope spec>.
+- List endpoints paginate, filter, and rate-limit by default.
+- Deprecation is deliberate: consumers get a migration path and a timeline, not a surprise.
+
+## Data & migrations
+
+- Every schema change ships as a versioned, forward-only migration. Applied migrations are immutable history.
+- Schema changes and dependent code deploy in a safe order: expand → migrate → contract.
+- Destructive operations (drop, delete, truncate) require explicit human approval and never run against production data from an agent thread.
+
+## Security non-negotiables
+
+- Secrets live in the platform secret manager — never in the repo or logs.
+- No new dependency without stating the need and reviewing the package's maintenance health. Lockfile always committed.
+- Changes touching auth, sessions, or payments are flagged in every summary and reviewed by a human, every time.
+
+## Testing & verification
+
+- <What must have a test before merge: units for services, integration for handlers, contract tests for the schema.>
+- Tests are deterministic and independent; failures are diagnosed, not retried into green.
+
+## Operations
+
+- Structured logging with request correlation; errors are observable, never swallowed.
+- Deploys go through CI/CD only — no manual production changes from a terminal or an agent thread.
+- Every new endpoint or state change answers: what does partial failure look like? Is retry safe? Is it idempotent?
+
+## Git & delivery
+
+- Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to check. Commit only after manual testing is confirmed; push only on explicit instruction.
+- Conventional commits (`feat:`, `fix:`, `chore:`), imperative mood, one logical change per commit.
+- `main` is protected: no force-push, no direct commits — changes land through review.

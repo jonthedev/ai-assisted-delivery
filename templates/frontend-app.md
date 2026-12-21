@@ -1,0 +1,46 @@
+# AGENTS.md
+
+<One-liner: what this app is, who it serves.>
+
+## Commands
+
+- Install: `pnpm install` · Dev: `pnpm dev` · Build: `pnpm build`
+- Test: `pnpm test` (single: `pnpm test -- <pattern>`) · E2E: `pnpm e2e`
+- Lint: `pnpm lint` · Typecheck: `pnpm typecheck`
+
+## Principles
+
+- Every change lands through human review. Optimize for reviewability: small, focused diffs — no drive-by rewrites.
+- Never guess: verify against the actual code, docs, and dependency versions in this repo. State uncertainty explicitly instead of inventing an answer.
+- Use the design system and component library before building custom UI; one-off styling is reviewed as tech debt.
+- Boring, proven patterns win. Whoever debugs a failure may not be whoever wrote the code.
+
+## Architecture
+
+- <Framework conventions: where routes, components, composables/hooks, stores, and shared logic live.>
+- Components stay presentational where possible; logic lives in composables/hooks or services, tested independently of the UI.
+- Shared state in the state container (<Pinia / Zustand / stores>); no module-level singletons, no props drilled past two levels without a store.
+
+## Security
+
+- No secrets in client code or bundles — everything bundled is public. Sensitive calls go through a server route or API that holds the credentials.
+- Environment variables exposed to the client are considered public; treat them accordingly.
+- Client-side validation is UX; the server-side check is the contract.
+
+## Frontend standards
+
+- Accessibility is part of done: semantic HTML, keyboard paths, labeled controls, visible focus states.
+- Loading, error, and empty states are designed for every async view — not just the happy path.
+- Design tokens over hard-coded values; layout shifts and unhandled async states are bugs.
+
+## Testing & verification
+
+- <Component tests for logic-bearing components; e2e for the critical user paths.>
+- Tests are deterministic and independent; failures are diagnosed, not retried into green.
+- A change is verified by running the app locally and exercising the touched flows — screenshots or a short description in the summary.
+
+## Git & delivery
+
+- Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to check. Commit only after manual testing is confirmed; push only on explicit instruction.
+- Conventional commits (`feat:`, `fix:`, `chore:`), imperative mood, one logical change per commit.
+- Deploys go through CI/CD only — never from an agent thread.

@@ -14,16 +14,18 @@ Notes: `notes/stage-1-orient/`
 
 Notes: `notes/stage-2-connect-model-to-editor/`
 
-- [ ] Zed API access and OpenAI compatible endpoints: https://zed.dev/docs/ai/use-api-access.md
-- [ ] GLM Coding Plan overview and quick start: https://docs.z.ai/devpack/overview.md and https://docs.z.ai/devpack/quick-start.md
-- [ ] API key management, the two key types: https://docs.z.ai/devpack/notice/api-key-management.md
-- [ ] Wire the endpoint into Zed and note the exact settings that worked
+- [x] Zed API access and OpenAI compatible endpoints: https://zed.dev/docs/ai/use-api-access.md
+- [x] GLM Coding Plan overview and quick start: https://docs.z.ai/devpack/overview.md and https://docs.z.ai/devpack/quick-start.md
+- [x] API key management, the two key types: https://docs.z.ai/devpack/notice/api-key-management.md
+- [x] Wire the endpoint into Zed and note the exact settings that worked
 
 ## Stage 3: control the agent
 
 Notes: `notes/stage-3-control-agent/`
 
-- [ ] Instructions and AGENTS.md wiring: https://zed.dev/docs/ai/instructions.md
+- [x] Instructions and AGENTS.md wiring: https://zed.dev/docs/ai/instructions.md
+- [x] The AGENTS.md convention — cross-tool rules format: https://agents.md/
+- [ ] Personal instructions file, the config layer: https://zed.dev/docs/ai/instructions.md
 - [ ] Profiles: https://zed.dev/docs/ai/agent-profiles.md
 - [ ] Tool permissions: https://zed.dev/docs/ai/tool-permissions.md
 - [ ] Sandboxing: https://zed.dev/docs/ai/sandboxing.md
