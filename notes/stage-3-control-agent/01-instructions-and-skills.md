@@ -1,8 +1,8 @@
 # Lesson: Instructions and skills — controlling the agent's output
 
 - Source: conversation + https://zed.dev/docs/ai/instructions.md (doc itself still to read properly)
-- Date: 2026-12-17
-- Status: in progress
+- Date: 2026-12-17 (updated 2026-12-21)
+- Status: done
 
 ## Key ideas
 
@@ -25,14 +25,33 @@
 - Harness vs model tie-in: the harness *delivers* instructions into context; compliance is **model-side** and probabilistic. Better models follow style rules more consistently; weaker ones slip.
 - Why "grok"? Heinlein's coined verb (to understand deeply) → hacker culture → Musk's xAI chatbot → agent tooling. Directory sites spawn per-tool in the cursor.directory mold.
 
+**Instruction file support** (Zed docs):
+
+| File | Zed Agent | External Agents | Terminal Threads |
+|---|---|---|---|
+| `~/.config/zed/AGENTS.md` | Personal instructions | Not generally used | Not used unless the CLI reads it |
+| Project `AGENTS.md` | Project instructions | Depends on the agent | Depends on the CLI |
+| `CLAUDE.md` | Compatible project instructions | Claude reads natively | Claude Code CLI reads natively |
+| `.github/copilot-instructions.md` | Compatible project instructions | Depends on the agent | Depends on the CLI |
+
+Docs warning: external agents and terminal threads read their own native files — don't assume Zed's loader controls them. Practical here: ai-assisted-delivery has no project `AGENTS.md` (by choice), so Zed runs on the personal file alone and external agents would find nothing.
+
+**Instructions vs Skills:**
+
+| Use | Best for | Example |
+|---|---|---|
+| Instructions | Always-on guidance | Repo conventions, preferred tone, project constraints |
+| Skills | Reusable task workflows | Code review checklist, release workflow, migration helper |
+
 ## Mental model
 
 - Global `AGENTS.md` = personal constitution. Root project `AGENTS.md` = house rules + how to verify work. Nested `AGENTS.md` = wing-specific rules (monorepos only). Skills = reference manuals pulled off the shelf when needed.
 
 ## Settings that worked
 
-- (to be filled when wiring up `~/.config/zed/AGENTS.md`)
+- `~/.config/zed/AGENTS.md` wired 2026-12-21. Structure: **Developer context** (stack, background, portfolio — personal, stays machine-local), **How I work** (review-first, teaching mode on new material, boring choices), **Universal rules** (no commit/push without approval, hand off for manual testing, never claim unrun checks, propose before creating, cite sources).
 
 ## Questions / follow-ups
 
-- ~~Read instructions.md properly~~ done 2026-12-17 — layering confirmed. Remaining: wire up `~/.config/zed/AGENTS.md` and record its final contents under Settings that worked.
+- ~~Read instructions.md properly~~ done 2026-12-17 — layering confirmed.
+- ~~Wire up `~/.config/zed/AGENTS.md`~~ done 2026-12-21 — structure recorded above; full personal contents stay machine-local.

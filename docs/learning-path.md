@@ -25,11 +25,11 @@ Notes: `notes/stage-3-control-agent/`
 
 - [x] Instructions and AGENTS.md wiring: https://zed.dev/docs/ai/instructions.md
 - [x] The AGENTS.md convention — cross-tool rules format: https://agents.md/
-- [ ] Personal instructions file, the config layer: https://zed.dev/docs/ai/instructions.md
-- [ ] Profiles: https://zed.dev/docs/ai/agent-profiles.md
-- [ ] Tool permissions: https://zed.dev/docs/ai/tool-permissions.md
-- [ ] Sandboxing: https://zed.dev/docs/ai/sandboxing.md
-- [ ] Set up a read only profile and a write profile
+- [x] Personal instructions file, the config layer: https://zed.dev/docs/ai/instructions.md
+- [x] Profiles: https://zed.dev/docs/ai/agent-profiles.md
+- [x] Tool permissions: https://zed.dev/docs/ai/tool-permissions.md
+- [x] Sandboxing: https://zed.dev/docs/ai/sandboxing.md
+- [x] Set up a read only profile and a write profile
 
 ## Stage 4: extend
 

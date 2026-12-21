@@ -35,6 +35,8 @@
 - Every schema change ships as a versioned, forward-only migration. Applied migrations are immutable history.
 - Schema changes and dependent code deploy in a safe order: expand → migrate → contract.
 - Destructive operations (drop, delete, truncate) require explicit human approval and never run against production data from an agent thread.
+- The database runs in Docker with a named volume for persistence. A volume is not a backup: schedule database dumps (for example `pg_dump`) to storage outside Docker and verify a restore before it's needed.
+- Never run volume-destroying commands (`docker compose down -v`, `docker volume rm`) without explicit approval — the database is reachable through the docker CLI and its exposed port even when file writes are sandboxed.
 
 ## Security non-negotiables
 
