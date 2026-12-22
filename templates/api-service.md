@@ -12,17 +12,18 @@
 ## Principles
 
 - The API contract is the product. Contract-first: the schema (OpenAPI or equivalent) is agreed before handler code exists, and clients consume generated typed clients — never hand-rolled HTTP calls.
-- Every change lands through human review. Optimize for reviewability: small, focused diffs — no drive-by rewrites.
+- Every change lands through human review.
 - Never guess: verify against the actual code, docs, and dependency versions in this repo. State uncertainty explicitly instead of inventing an answer.
 - Reliability over cleverness: boring, proven patterns win. Whoever debugs a failure may not be whoever wrote the code.
 - Validate at every boundary. Never trust client input, webhooks, third-party responses, or env config — parse, don't assume.
-- Smallest change that solves the problem. Drive-by refactors get reviewed separately, not smuggled in.
+- Smallest change that solves the problem, optimized for reviewability: small, focused diffs. Drive-by refactors get reviewed separately, not smuggled in.
 - Backward compatibility is a feature: breaking an API contract, schema, or job input format is a decision, never an accident.
 
 ## Architecture
 
 - <Where handlers, services, and data access live for this framework.>
 - Handlers stay thin: parse input, call a service, respond. Business logic and data access never mix in the handler layer.
+- Reuse existing helpers, patterns, and primitives before writing new ones.
 - Never touch without approval: <generated code, vendored folders, frozen legacy paths>.
 - Authn/authz checks run on every handler. Middleware is not a substitute for the check at the boundary.
 
@@ -60,7 +61,7 @@
 
 ## Git & delivery
 
-- Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to check. Commit only after manual testing is confirmed; push only on explicit instruction.
+- Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to verify, and any risks. Commit only after manual testing is confirmed; push only on explicit instruction.
 - Conventional commits (`feat:`, `fix:`, `chore:`), imperative mood, one logical change per commit.
 - `main` is protected: no force-push, no direct commits — changes land through review.
 
@@ -68,5 +69,6 @@
 
 - Propose before creating: new services, tables, endpoints, and dependencies get a short plan first.
 - Follow existing structure and conventions rather than introducing new ones.
+- Leave no stray files behind: scratch scripts, debug output, and dead code are cleaned up before handoff.
 - State uncertainty explicitly; cite sources for claims drawn from external documentation.
 - If a request conflicts with this file, flag the conflict and defer to this file unless overridden in the thread.

@@ -10,9 +10,9 @@
 
 ## Principles
 
-- Every change lands through human review. Optimize for reviewability: small, focused diffs — no drive-by rewrites.
+- Every change lands through human review.
 - Never guess: verify against the actual code, docs, and dependency versions in this repo. State uncertainty explicitly instead of inventing an answer.
-- Smallest change that solves the problem. Drive-by refactors get reviewed separately, not smuggled in.
+- Smallest change that solves the problem, optimized for reviewability: small, focused diffs. Drive-by refactors get reviewed separately, not smuggled in.
 - Use the design system and component library before building custom UI; one-off styling is reviewed as tech debt.
 - Boring, proven patterns win. Whoever debugs a failure may not be whoever wrote the code.
 
@@ -43,7 +43,7 @@
 
 ## Git & delivery
 
-- Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to check. Commit only after manual testing is confirmed; push only on explicit instruction.
+- Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to verify, and any risks. Commit only after manual testing is confirmed; push only on explicit instruction.
 - Conventional commits (`feat:`, `fix:`, `chore:`), imperative mood, one logical change per commit.
 - Deploys go through CI/CD only — never from an agent thread.
 
@@ -51,5 +51,6 @@
 
 - Propose before creating: new pages, components, and dependencies get a short plan first.
 - Follow existing structure and conventions rather than introducing new ones.
+- Leave no stray files behind: scratch scripts, debug output, and dead code are cleaned up before handoff.
 - State uncertainty explicitly; cite sources for claims drawn from external documentation.
 - If a request conflicts with this file, flag the conflict and defer to this file unless overridden in the thread.

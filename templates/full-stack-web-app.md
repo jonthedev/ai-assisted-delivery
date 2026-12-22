@@ -12,16 +12,17 @@
 ## Principles
 
 - Reliability over cleverness: boring, proven patterns win. Whoever debugs a failure may not be whoever wrote the code.
-- Every change lands through human review. Optimize for reviewability: small, focused diffs — no drive-by rewrites.
+- Every change lands through human review.
 - Never guess: verify against the actual code, docs, and dependency versions in this repo. State uncertainty explicitly instead of inventing an answer.
 - Validate at every boundary. Never trust client input, webhooks, third-party responses, or env config — parse, don't assume.
-- Smallest change that solves the problem. Drive-by refactors get reviewed separately, not smuggled in.
+- Smallest change that solves the problem, optimized for reviewability: small, focused diffs. Drive-by refactors get reviewed separately, not smuggled in.
 - Backward compatibility is a feature: breaking an API contract, schema, or job input format is a decision, never an accident.
 
 ## Architecture
 
 - <Where routes, components, server code, and shared logic live for this framework.>
 - Business logic stays out of route handlers and UI components — both stay thin and delegate.
+- Reuse existing helpers, patterns, and primitives before writing new ones.
 - Never touch without approval: <generated code, vendored folders, frozen legacy paths>.
 
 ## API design
@@ -67,7 +68,7 @@
 
 ## Git & delivery
 
-- Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to check. Commit only after manual testing is confirmed; push only on explicit instruction.
+- Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to verify, and any risks. Commit only after manual testing is confirmed; push only on explicit instruction.
 - Conventional commits (`feat:`, `fix:`, `chore:`), imperative mood, one logical change per commit.
 - `main` is protected: no force-push, no direct commits — changes land through review.
 
@@ -75,5 +76,6 @@
 
 - Propose before creating: new services, tables, endpoints, and dependencies get a short plan first.
 - Follow existing structure and conventions rather than introducing new ones.
+- Leave no stray files behind: scratch scripts, debug output, and dead code are cleaned up before handoff.
 - State uncertainty explicitly; cite sources for claims drawn from external documentation.
 - If a request conflicts with this file, flag the conflict and defer to this file unless overridden in the thread.
