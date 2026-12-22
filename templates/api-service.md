@@ -27,9 +27,10 @@
 
 ## API design
 
-- Consistent resource naming, status codes, and error shape across every endpoint — <link the error envelope spec>.
+- Consistent resource naming, status codes, and error shape across every endpoint. Error envelope spec: <path or URL, or N/A>.
 - List endpoints paginate, filter, and rate-limit by default.
 - Deprecation is deliberate: consumers get a migration path and a timeline, not a surprise.
+- Webhooks: verify signatures, deduplicate by event ID, respond fast and process async — a webhook is attacker-controlled input at scale.
 
 ## Data & migrations
 
@@ -61,3 +62,10 @@
 - Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to check. Commit only after manual testing is confirmed; push only on explicit instruction.
 - Conventional commits (`feat:`, `fix:`, `chore:`), imperative mood, one logical change per commit.
 - `main` is protected: no force-push, no direct commits — changes land through review.
+
+## Conduct
+
+- Propose before creating: new services, tables, endpoints, and dependencies get a short plan first.
+- Follow existing structure and conventions rather than introducing new ones.
+- State uncertainty explicitly; cite sources for claims drawn from external documentation.
+- If a request conflicts with this file, flag the conflict and defer to this file unless overridden in the thread.

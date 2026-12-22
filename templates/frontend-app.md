@@ -45,3 +45,10 @@
 - Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to check. Commit only after manual testing is confirmed; push only on explicit instruction.
 - Conventional commits (`feat:`, `fix:`, `chore:`), imperative mood, one logical change per commit.
 - Deploys go through CI/CD only — never from an agent thread.
+
+## Conduct
+
+- Propose before creating: new pages, components, and dependencies get a short plan first.
+- Follow existing structure and conventions rather than introducing new ones.
+- State uncertainty explicitly; cite sources for claims drawn from external documentation.
+- If a request conflicts with this file, flag the conflict and defer to this file unless overridden in the thread.
