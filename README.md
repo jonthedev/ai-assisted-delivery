@@ -2,26 +2,26 @@
 
 A collection of links and notes on AI assisted software development. The tools change often, so the files are organized by what you want to do, not by brand.
 
-**Start here:** [AGENTS-TEMPLATE.md](AGENTS-TEMPLATE.md) — a copy-paste AGENTS.md starter for new projects, with ready-made scenarios in [templates/](templates/) (SaaS web app, API service, frontend app).
+**Start here:** [AGENTS-GUIDE.md](AGENTS-GUIDE.md) — how to assemble an AGENTS.md for a new project, with ready-made scenarios in [templates/](templates/) (full-stack web app, API service, frontend app).
 
 Or skip the browser and pull a scenario straight into a new project root:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/jonthedev/ai-assisted-delivery/main/templates/saas-web-app.md -o AGENTS.md    # SaaS web app
+curl -fsSL https://raw.githubusercontent.com/jonthedev/ai-assisted-delivery/main/templates/full-stack-web-app.md -o AGENTS.md    # Full-stack web app
 curl -fsSL https://raw.githubusercontent.com/jonthedev/ai-assisted-delivery/main/templates/api-service.md -o AGENTS.md    # API service
 curl -fsSL https://raw.githubusercontent.com/jonthedev/ai-assisted-delivery/main/templates/frontend-app.md -o AGENTS.md   # Frontend app
 ```
 
 ## Creating an AGENTS.md for a new application
 
-1. **Pick the closest scenario** in [templates/](templates/) and copy it to the project root as `AGENTS.md`. Nothing fits? Assemble one from [AGENTS-TEMPLATE.md](AGENTS-TEMPLATE.md).
+1. **Pick the closest scenario** in [templates/](templates/) and copy it to the project root as `AGENTS.md`. Nothing fits? Assemble one using [AGENTS-GUIDE.md](AGENTS-GUIDE.md).
 2. **Fill the brackets** — the one-liner, real commands, stack specifics. Agents run commands verbatim; nothing guessed.
 3. **Delete what doesn't apply.** For example: a pure API drops the frontend section, and an internal tool may relax the compliance language.
 4. **Record decisions in the file.** Anything settled in conversation that will matter later gets written into the project's AGENTS.md. 
 For example: building a CRM and settling on an ORM? The generic placeholder becomes "use Drizzle for all DB access, migrations via `pnpm db:migrate`". 
 Adding an API integration? The correct base URL goes in the file too. Conversation doesn't carry over between threads; the file does.
 5. **Keep mechanical style in tooling, and keep the file lean.** If a linter, formatter, or CI job can check a rule, it doesn't belong in the file — every line loads into every agent thread, so spend that budget on judgment.
-6. **Promote scars upstream.** When a rule exists because something broke, decide: project-specific stays in the project; universal goes back into AGENTS-TEMPLATE.md so the next project inherits it.
+6. **Promote scars upstream.** When a rule exists because something broke, decide: project-specific stays in the project; universal goes back into AGENTS-GUIDE.md and the templates so the next project inherits it.
 
 | File | Covers |
 |---|---|

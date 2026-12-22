@@ -1,6 +1,12 @@
-# AGENTS.md template — the assembly guide
+# The AGENTS.md assembly guide
 
-How to create an `AGENTS.md` for a new project, and why each section exists. The content lives in `templates/` — [SaaS web app](templates/saas-web-app.md), [API service](templates/api-service.md), [frontend app](templates/frontend-app.md) — standalone-complete copies for the project root. The scenarios are the maintained copies: if this guide and a scenario disagree, the scenario wins.
+How to create an `AGENTS.md` for a new project, and why each section exists. The content lives in `templates/` — standalone-complete copies for the project root:
+
+- [Full-stack web app](templates/full-stack-web-app.md) — UI, server, and database in one codebase
+- [API service](templates/api-service.md) — backend only: no UI of its own
+- [Frontend app](templates/frontend-app.md) — client-only: UI calling an external API, no server layer of its own (a Nuxt or Next app with server functions is the full-stack scenario, not this one)
+
+The scenarios are the maintained copies: if this guide and a scenario disagree, the scenario wins.
 
 Two rules keep the system useful:
 

@@ -11,7 +11,7 @@ How the agent behaves. Every tool has the same concepts under different names.
 | Model and tool permissions per mode | Profiles | Permission modes and settings | Permissions |
 | Shell commands on events | n/a | Hooks | Hooks |
 
-The portable play: write your rules once in AGENTS.md. Zed reads it natively and Claude Code falls back to it, so one file serves both tools. A fill-in starting point lives in [AGENTS-TEMPLATE.md](../AGENTS-TEMPLATE.md). Zed also layers a personal instructions file on top (`~/.config/zed/AGENTS.md`); the project file wins on conflict.
+The portable play: write your rules once in AGENTS.md. Zed reads it natively and Claude Code falls back to it, so one file serves both tools. A fill-in starting point lives in [AGENTS-GUIDE.md](../AGENTS-GUIDE.md). Zed also layers a personal instructions file on top (`~/.config/zed/AGENTS.md`); the project file wins on conflict.
 
 ## Reference docs
 
