@@ -2,6 +2,10 @@
 
 A collection of links and notes on AI assisted software development. The tools change often, so the files are organized by what you want to do, not by brand.
 
+## Why this exists
+
+`AGENTS.md` files and skills are **ways of working, made machine-readable**. A good process speeds work up because decisions are made once instead of re-litigated — and holds it to a standard because those decisions apply identically every time. When something breaks, the lesson becomes a rule that loads into every future thread, so quality ratchets instead of oscillating. The process defines the floor; judgment defines the ceiling.
+
 **Start here:** [AGENTS-GUIDE.md](AGENTS-GUIDE.md) — how to assemble an AGENTS.md for a new project, with ready-made scenarios in [templates/](templates/) (full-stack web app, API service, frontend app).
 
 Or skip the browser and pull a scenario straight into a new project root:

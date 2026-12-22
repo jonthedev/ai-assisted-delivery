@@ -35,7 +35,7 @@ Notes: `notes/stage-3-control-agent/`
 
 Notes: `notes/stage-4-extend/`
 
-- [ ] Skills: https://zed.dev/docs/ai/skills.md
+- [x] Skills: https://zed.dev/docs/ai/skills.md
 - [ ] MCP: https://zed.dev/docs/ai/mcp.md
 - [ ] Try one MCP server from the z.ai list in mcp.md
 
