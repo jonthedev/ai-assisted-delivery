@@ -13,7 +13,6 @@
 - Every change lands through human review.
 - Never guess: verify against the actual code, docs, and dependency versions in this repo. State uncertainty explicitly instead of inventing an answer.
 - Smallest change that solves the problem, optimized for reviewability: small, focused diffs. Drive-by refactors get reviewed separately, not smuggled in.
-- Use the design system and component library before building custom UI; one-off styling is reviewed as tech debt.
 - Boring, proven patterns win. Whoever debugs a failure may not be whoever wrote the code.
 
 ## Architecture
@@ -27,13 +26,15 @@
 
 - No secrets in client code or bundles — everything bundled is public. Sensitive calls go through a server route or API that holds the credentials.
 - Environment variables exposed to the client are considered public; treat them accordingly.
+- No new dependency without stating the need and reviewing the package's maintenance health and bundle impact. Lockfile always committed.
 - Client-side validation is UX; the server-side check is the contract.
 
 ## Frontend standards
 
+- Use the design system and component library before building custom UI; one-off styling is reviewed as tech debt.
+- Design tokens over hard-coded values; layout shifts and unhandled async states are bugs.
 - Accessibility is part of done: semantic HTML, keyboard paths, labeled controls, visible focus states.
 - Loading, error, and empty states are designed for every async view — not just the happy path.
-- Design tokens over hard-coded values; layout shifts and unhandled async states are bugs.
 
 ## Testing & verification
 
@@ -45,6 +46,7 @@
 
 - Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to verify, and any risks. Commit only after manual testing is confirmed; push only on explicit instruction.
 - Conventional commits (`feat:`, `fix:`, `chore:`), imperative mood, one logical change per commit.
+- `main` is protected: no force-push, no direct commits — changes land through review.
 - Deploys go through CI/CD only — never from an agent thread.
 
 ## Conduct
