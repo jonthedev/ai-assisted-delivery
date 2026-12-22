@@ -43,6 +43,7 @@
 - Secrets live in the platform secret manager — never in the repo, logs, or client bundles.
 - No new dependency without stating the need and reviewing the package's maintenance health. Lockfile always committed.
 - Changes touching auth, sessions, or payments are flagged in every summary and reviewed by a human, every time.
+- Multi-tenant scoping: every read and write on shared tables filters by tenant or ownership. One missing `where` clause is a data breach.
 
 ## Frontend
 
