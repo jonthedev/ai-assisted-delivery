@@ -23,6 +23,7 @@
 
 - <Where handlers, services, and data access live for this framework.>
 - Handlers stay thin: parse input, call a service, respond. Business logic and data access never mix in the handler layer.
+- Never touch without approval: <generated code, vendored folders, frozen legacy paths>.
 - Authn/authz checks run on every handler. Middleware is not a substitute for the check at the boundary.
 
 ## API design

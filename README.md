@@ -4,6 +4,14 @@ A collection of links and notes on AI assisted software development. The tools c
 
 **Start here:** [AGENTS-TEMPLATE.md](AGENTS-TEMPLATE.md) — a copy-paste AGENTS.md starter for new projects, with ready-made scenarios in [templates/](templates/) (SaaS web app, API service, frontend app).
 
+Or skip the browser and pull a scenario straight into a new project root:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/jonthedev/ai-assisted-delivery/main/templates/saas-web-app.md -o AGENTS.md    # SaaS web app
+curl -fsSL https://raw.githubusercontent.com/jonthedev/ai-assisted-delivery/main/templates/api-service.md -o AGENTS.md    # API service
+curl -fsSL https://raw.githubusercontent.com/jonthedev/ai-assisted-delivery/main/templates/frontend-app.md -o AGENTS.md   # Frontend app
+```
+
 ## Creating an AGENTS.md for a new application
 
 1. **Pick the closest scenario** in [templates/](templates/) and copy it to the project root as `AGENTS.md`. Nothing fits? Assemble one from [AGENTS-TEMPLATE.md](AGENTS-TEMPLATE.md).
@@ -12,7 +20,7 @@ A collection of links and notes on AI assisted software development. The tools c
 4. **Record decisions in the file.** Anything settled in conversation that will matter later gets written into the project's AGENTS.md. 
 For example: building a CRM and settling on an ORM? The generic placeholder becomes "use Drizzle for all DB access, migrations via `pnpm db:migrate`". 
 Adding an API integration? The correct base URL goes in the file too. Conversation doesn't carry over between threads; the file does.
-5. **Keep mechanical style in tooling.** If a linter, formatter, or CI job can check a rule, it doesn't belong in the file.
+5. **Keep mechanical style in tooling, and keep the file lean.** If a linter, formatter, or CI job can check a rule, it doesn't belong in the file — every line loads into every agent thread, so spend that budget on judgment.
 6. **Promote scars upstream.** When a rule exists because something broke, decide: project-specific stays in the project; universal goes back into AGENTS-TEMPLATE.md so the next project inherits it.
 
 | File | Covers |
@@ -29,6 +37,8 @@ Official doc indexes, kept fresh by the vendors themselves:
 - Claude Code: https://code.claude.com/docs/llms.txt
 - z.ai: https://docs.z.ai/llms.txt
 - Cursor: https://docs.cursor.com/
+
+Feed these to your agent when working with that vendor's tooling — live docs beat training recall for anything fast-moving.
 
 ---
 

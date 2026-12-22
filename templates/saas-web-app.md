@@ -22,6 +22,7 @@
 
 - <Where routes, components, server code, and shared logic live for this framework.>
 - Business logic stays out of route handlers and UI components — both stay thin and delegate.
+- Never touch without approval: <generated code, vendored folders, frozen legacy paths>.
 
 ## API design
 

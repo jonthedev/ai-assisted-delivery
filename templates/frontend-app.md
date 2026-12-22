@@ -21,6 +21,7 @@
 - <Framework conventions: where routes, components, composables/hooks, stores, and shared logic live.>
 - Components stay presentational where possible; logic lives in composables/hooks or services, tested independently of the UI.
 - Shared state in the state container (<Pinia / Zustand / stores>); no module-level singletons, no props drilled past two levels without a store.
+- Never touch without approval: <generated code, vendored folders, frozen legacy paths>.
 
 ## Security
 
