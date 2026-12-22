@@ -47,6 +47,7 @@
 - Secrets live in the platform secret manager — never in the repo or logs.
 - No new dependency without stating the need and reviewing the package's maintenance health. Lockfile always committed.
 - Changes touching auth, sessions, or payments are flagged in every summary and reviewed by a human, every time.
+- Multi-tenant scoping: every read and write on shared tables filters by tenant or ownership. One missing `where` clause is a data breach.
 
 ## Testing & verification
 
@@ -58,6 +59,7 @@
 - Structured logging with request correlation; errors are observable, never swallowed.
 - Deploys go through CI/CD only — no manual production changes from a terminal or an agent thread.
 - Every new endpoint or state change answers: what does partial failure look like? Is retry safe? Is it idempotent?
+- Background jobs are idempotent and retry-safe — a failed job re-runs without side effects, and job state is observable.
 
 ## Git & delivery
 
