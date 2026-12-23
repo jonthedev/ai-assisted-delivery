@@ -1,1 +1,4 @@
 .DS_Store
+
+# private: personal debugging notes kept local, not for the public repo
+notes/stage-4-extend/02-mcp-web-search.md
