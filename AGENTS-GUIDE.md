@@ -29,8 +29,17 @@ The step-by-step workflow lives in the [README](README.md#creating-an-agentsmd-f
 - **Frontend** — design-system primitives first; accessibility as part of done; client-side validation is UX, the server-side check is the contract.
 - **Testing & verification** — what must have a test before merge; deterministic tests; verified locally, approved by a human.
 - **Operations** — structured logging, CI/CD-only deploys, and every state change answering: what does partial failure look like? Is retry safe? Is it idempotent?
-- **Git & delivery** — human approval before commit and push; conventional commits; protected `main`.
+- **Git & delivery** — human approval before commit and push; conventional commits; protected `main`; behavior changes update the project changelog, and stack decisions are recorded in an architecture decision record.
 - **Conduct** — propose before creating; state uncertainty explicitly; defer to the file on conflict. For fast-moving libraries, point the agent at vendor docs — many publish `llms.txt` indexes (see the README list) — rather than trusting recall.
+
+## Project docs: changelog and architecture decisions
+
+Every project generated from these templates carries two documents beyond `AGENTS.md`:
+
+- **`CHANGELOG.md`** — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Behavior changes accumulate under `[Unreleased]` and move into a version heading when a release is tagged. Docs-only commits skip it. The changelog is the answer to "what changed and when", written down before anyone asks.
+- **`docs/architecture-decisions.md`** — an architecture decision record (ADR). Each stack or structure decision gets an entry with four parts: context, the alternative it beat, the decision, and the consequence. A mermaid diagram shows how the pieces connect. Name the rejected alternative in every entry — that is what separates a decision record from a diary.
+
+**Writing style for both:** plain sentences over clever phrasing, the rejected alternative named in every decision, a diagram wherever structure is described, and no abstract metaphors — if a sentence needs translating, it gets rewritten. Worked example: [jdev-crm/docs/architecture-decisions.md](https://github.com/jonthedev/jdev-crm/blob/main/docs/architecture-decisions.md).
 
 ## Maintenance
 
