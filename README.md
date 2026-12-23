@@ -4,7 +4,7 @@ A collection of links and notes on AI assisted software development. The tools c
 
 ## Why this exists
 
-`AGENTS.md` files and skills are **ways of working, made machine-readable**. A good process speeds work up because decisions are made once instead of re-litigated — and holds it to a standard because those decisions apply identically every time. When something breaks, the lesson becomes a rule that loads into every future thread, so quality ratchets instead of oscillating. The process defines the floor; judgment defines the ceiling.
+`AGENTS.md` files and skills are **written-down ways of working** that your agent follows automatically. A good process makes work faster because decisions are made once, and keeps quality consistent because they apply the same way every time. When something breaks, the lesson becomes a rule that every future session follows — so the same mistake doesn't happen twice. The process sets the minimum standard; your judgment decides how far above it you go.
 
 **Start here:** [AGENTS-GUIDE.md](AGENTS-GUIDE.md) — how to assemble an AGENTS.md for a new project, with ready-made scenarios in [templates/](templates/) (full-stack web app, API service, frontend app).
 
@@ -24,8 +24,8 @@ curl -fsSL https://raw.githubusercontent.com/jonthedev/ai-assisted-delivery/main
 4. **Record decisions in the file.** Anything settled in conversation that will matter later gets written into the project's AGENTS.md. 
 For example: building a CRM and settling on an ORM? The generic placeholder becomes "use Drizzle for all DB access, migrations via `pnpm db:migrate`". 
 Adding an API integration? The correct base URL goes in the file too. Conversation doesn't carry over between threads; the file does.
-5. **Keep mechanical style in tooling, and keep the file lean.** If a linter, formatter, or CI job can check a rule, it doesn't belong in the file — every line loads into every agent thread, so spend that budget on judgment.
-6. **Promote scars upstream.** When a rule exists because something broke, decide: project-specific stays in the project; universal goes back into AGENTS-GUIDE.md and the templates so the next project inherits it.
+5. **Keep mechanical style in tooling, and keep the file lean.** If a linter, formatter, or CI job can check a rule, it doesn't belong in the file. Every line here is loaded into every agent session, so shorter is better.
+6. **Turn mistakes into rules.** When a rule exists because something broke, decide: project-specific stays in the project; universal goes back into AGENTS-GUIDE.md and the templates so the next project inherits it.
 
 | File | Covers |
 |---|---|

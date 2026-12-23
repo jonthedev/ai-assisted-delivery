@@ -57,7 +57,7 @@ Notes:
 - GDPR routing: OpenRouter is a US intermediary. Fine for own projects; for client-confidential work prefer EU-hosted models or direct provider agreements.
 - Codestral is a first-class Zed edit-prediction provider (`"provider": "codestral"`, key from the Codestral console). Ollama works locally with FIM-trained coder models. Edit predictions can also be disabled per language or glob — useful to keep them off in a language being learned. https://zed.dev/docs/ai/edit-prediction.md
 - Codestral/Ollama FIM also avoids needing Zed's paid plan for the default Zeta provider (see the doc's pricing section).
-- Independent model benchmarks (quality, speed, price across providers): https://artificialanalysis.ai/ — directional; verify with your own usage.
+- Independent model benchmarks (quality, speed, price across providers): https://artificialanalysis.ai/ — a useful guide, but always verify with your own usage.
 
 ## Wiring it into Zed (reference — apply only when keys exist)
 
