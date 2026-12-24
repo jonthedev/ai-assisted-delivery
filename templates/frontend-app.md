@@ -44,6 +44,10 @@
 
 ## Git & delivery
 
+**Branch strategy:** `main` is production (protected, PR-only). `dev` is the integration branch. Feature branches (`feat/<name>`, `fix/<name>`) merge into `dev` by pull request; `dev` merges into `main` when a release ships. Docs-only changes may PR directly into `main`.
+
+**The agent never executes git:** it edits files, prepares the commit message, and hands the exact commands to the human. The human runs every git operation: add, commit, branch, merge, push.
+
 - Never commit or push without explicit human approval. When automated checks pass, hand off for manual testing: how to run locally, what changed, what to verify, and any risks. Commit only after manual testing is confirmed; push only on explicit instruction.
 - Conventional commits (`feat:`, `fix:`, `chore:`), imperative mood, one logical change per commit.
 - Every behavior change updates `CHANGELOG.md` (Keep a Changelog format: https://keepachangelog.com/en/1.1.0/) — entries accumulate under `[Unreleased]` and move into a version heading when a release is tagged. Docs-only commits skip it.

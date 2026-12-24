@@ -27,6 +27,10 @@ Adding an API integration? The correct base URL goes in the file too. Conversati
 5. **Keep mechanical style in tooling, and keep the file lean.** If a linter, formatter, or CI job can check a rule, it doesn't belong in the file. Every line here is loaded into every agent session, so shorter is better.
 6. **Turn mistakes into rules.** When a rule exists because something broke, decide: project-specific stays in the project; universal goes back into AGENTS-GUIDE.md and the templates so the next project inherits it.
 
+## How work lands
+
+Feature branches (`feat/<name>`, `fix/<name>`) PR into `dev`, the integration branch, and `dev` merges into `main` when a release ships. Docs-only changes PR straight into `main`. Full strategy: the Git & branching section in [AGENTS-GUIDE.md](AGENTS-GUIDE.md).
+
 | File | Covers |
 |---|---|
 | [editors-and-agents.md](docs/editors-and-agents.md) | Where the agent runs: Zed, Cursor, Claude Code |
