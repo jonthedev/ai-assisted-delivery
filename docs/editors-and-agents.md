@@ -30,6 +30,28 @@ The AI docs cover three areas: agents (how agentic work runs), model access (how
 | Inline Assistant | https://zed.dev/docs/ai/inline-assistant.md | Transform a selection in place |
 | Edit Prediction | https://zed.dev/docs/ai/edit-prediction.md | Completions while you type |
 
+### Zed profiles: the two-agent delivery loop
+
+The profiles in settings.json implement the delivery model as configuration. Two profiles, two capabilities:
+
+| Profile | Model | Tools | Role |
+|---|---|---|---|
+| Architect | GLM-5.3, thinking on | Read-only: read_file, grep, find_path, list_directory, diagnostics, fetch, skill | Plans features, reviews diffs, explains code. Cannot touch anything |
+| Builder | GLM-5.3 Flash, thinking off | Write: edit_file, write_file, create_directory, move_path, copy_path, delete_path, plus terminal | Implements against AGENTS.md. Terminal runs with per-command confirmation |
+
+The loop per feature:
+
+```mermaid
+graph LR
+    P["Architect thread<br/>plan and review"] --> H["You decide<br/>and record"]
+    H --> B["Builder thread<br/>implement"]
+    B --> CI["CI gate<br/>lint, typecheck, tests, build"]
+    CI -->|green| H2["You review<br/>and merge"]
+    CI -.->|red| B
+```
+
+Why two profiles instead of one do-everything agent: capability matches intent. The read-only agent physically cannot drift, and the Builder's destructive reach is fenced by per-command prompts plus branch protection on main. Threads keep their own histories: a long-lived Architect thread accumulates real knowledge of the codebase. Start a fresh one when context degrades, and the AGENTS.md re-grounds it automatically.
+
 ## Cursor
 
 Docs: https://docs.cursor.com/

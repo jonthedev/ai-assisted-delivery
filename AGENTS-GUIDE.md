@@ -17,6 +17,8 @@ Two rules keep the system useful:
 
 The step-by-step workflow lives in the [README](README.md#creating-an-agentsmd-for-a-new-application). In short: pick the closest scenario and copy it to the root as `AGENTS.md` → fill the brackets, guess nothing → delete what doesn't apply → record decisions in the file as they settle → keep mechanical style in tooling → turn what you learn into new rules.
 
+Pair the setup with two agent profiles, so capability matches intent: a read-only Architect for planning and review, a write-enabled Builder for implementation. The Zed setup is documented in [docs/editors-and-agents.md](docs/editors-and-agents.md).
+
 ## What each section is for
 
 - **One-liner with criticality** — sets review depth for everything below. A regulated platform earns stricter sections than an internal tool.
