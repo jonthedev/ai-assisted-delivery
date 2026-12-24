@@ -31,7 +31,7 @@ Pair the setup with two agent profiles, so capability matches intent: a read-onl
 - **Frontend** — design-system primitives first; accessibility as part of done; client-side validation is UX, the server-side check is the contract.
 - **Testing & verification** — what must have a test before merge; deterministic tests; verified locally, approved by a human.
 - **Operations** — structured logging, CI/CD-only deploys, and every state change answering: what does partial failure look like? Is retry safe? Is it idempotent?
-- **Git & delivery** — human approval before commit and push; conventional commits; protected `main`; behavior changes update the project changelog, and stack decisions are recorded in an architecture decision record.
+- **Git & delivery** — branch strategy (`main` production, `dev` integration, feature branches), human approval before commit and push, the agent never executes git, conventional commits, protected `main`, changelog updates per behavior change, and stack decisions recorded in an architecture decision record.
 - **Conduct** — propose before creating; state uncertainty explicitly; defer to the file on conflict. For fast-moving libraries, point the agent at vendor docs — many publish `llms.txt` indexes (see the README list) — rather than trusting recall.
 
 ## Project docs: changelog and architecture decisions
@@ -42,6 +42,21 @@ Every project generated from these templates carries two documents beyond `AGENT
 - **`docs/architecture-decisions.md`** — an architecture decision record (ADR). Each stack or structure decision gets an entry with four parts: context, the alternative it beat, the decision, and the consequence. A mermaid diagram shows how the pieces connect. Name the rejected alternative in every entry — that is what separates a decision record from a diary.
 
 **Writing style for both:** plain sentences over clever phrasing, the rejected alternative named in every decision, a diagram wherever structure is described, and no abstract metaphors — if a sentence needs translating, it gets rewritten. Worked example: [jdev-crm/docs/architecture-decisions.md](https://github.com/jonthedev/jdev-crm/blob/main/docs/architecture-decisions.md).
+
+## Git & branching strategy
+
+Where work lands, and how it reaches production:
+
+- `main` is production. Protected on GitHub: no force-push, no direct pushes. Changes arrive only through pull requests.
+- `dev` is the integration branch. Feature branches (`feat/<name>`, `fix/<name>`) merge into `dev` by pull request; `dev` merges into `main` by pull request when a release ships.
+- Docs-only changes carry no runtime risk and may PR directly into `main`, skipping `dev`.
+- Merge methods: feature PRs squash into `dev` (one logical change per PR); release PRs (`dev` → `main`) create a merge commit to mark the boundary.
+
+And the rule that makes the fence trustworthy:
+
+**The agent never executes git.** It edits files, prepares the commit message, and hands the exact commands to the human, who runs every git operation: add, commit, branch, merge, push.
+
+**Why the fence lives in tooling:** agents generate code fast, and fast generation makes fast mistakes. Prose rules set expectations; they do not stop actions. Branch protection does. That is also why rule 1 in this guide puts machine-checkable rules in tooling and leaves these files for judgment: the process defines the floor, tooling enforces it, and judgment defines the ceiling.
 
 ## Maintenance
 
