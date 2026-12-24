@@ -52,6 +52,8 @@ graph LR
 
 Why two profiles instead of one do-everything agent: capability matches intent. The read-only agent physically cannot drift, and the Builder's destructive reach is fenced by per-command prompts plus branch protection on main. Threads keep their own histories: a long-lived Architect thread accumulates real knowledge of the codebase. Start a fresh one when context degrades, and the AGENTS.md re-grounds it automatically.
 
+**Thread naming:** the 🔨 Builder 🟢 thread implements; the 📐 Architect 🔵 thread plans and reviews. The emoji prefix tells you which lane a thread is in at a glance.
+
 ## Cursor
 
 Docs: https://docs.cursor.com/
