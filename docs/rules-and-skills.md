@@ -28,6 +28,48 @@ The checks, in order:
 5. **Scoped to one thing.** A skill claiming to do everything backend is a context dump, not a skill.
 6. **Does not contradict AGENTS.md.** The rules file wins on conflict; a skill that fights it gets skipped or rewritten.
 
+## The mattpocock/skills repo — the engineering skills suite
+
+What it is: [mattpocock/skills](https://github.com/mattpocock/skills) — Matt Pocock's (Total TypeScript) engineering-skills collection, MIT licensed: 39 skills covering the planning → implementation → review → delivery pipeline. High-trust source: 357k GitHub stars, the most-installed skills repo on the registry, and the skills installed in jdev-crm assessed Safe/Low by the registry's security audits. His own framing: *"Skills for Real Engineers. Straight from my .agents directory. Not vibe coding"* — and he explicitly invites adaptation: *"Hack around with them. Make them your own."*
+
+**Install:** `npx skills add https://github.com/mattpocock/skills --skill <name> --agent zed -y` · **List without installing:** add `-l` · **Everything at once:** `--skill '*'` (don't — install per phase).
+
+**Prerequisite:** `setup-matt-pocock-skills` runs once per repo and configures the issue tracker, triage label vocabulary, and domain doc layout. The other skills build on it.
+
+**The pipeline (how they chain):** setup configures → grilling/domain-modeling sharpen the plan → `to-spec` / `to-tickets` publish it → `implement-spec` / `tdd` implement it → `code-review` / `pr` deliver it.
+
+**Catalog (engineering set):**
+
+| Skill | One-liner (from the listing) |
+|---|---|
+| `setup-matt-pocock-skills` | One-time repo configuration: issue tracker, triage vocabulary, domain doc layout. Prerequisite for the engineering skills |
+| `domain-modeling` | Builds and sharpens the domain model: GLOSSARY.md terms, ADRs |
+| `grill-with-docs` | Relentless interview that sharpens a plan or design, creating docs (ADRs, glossary) as it goes |
+| `grill-me` | The generic interviewer, no doc grounding |
+| `grilling` | Grill about a plan, decision, or idea (trigger phrases) |
+| `codebase-design` | Shared vocabulary for designing deep modules (module, interface, depth, seam, adapter) |
+| `improve-codebase-architecture` | Scans a codebase for deepening opportunities, visual HTML report, grills the pick |
+| `to-spec` | Turns the current conversation into a spec |
+| `to-tickets` | Breaks a plan or spec into tracer-bullet tickets with blocking edges |
+| `implement-spec` | Implements the spec output in code |
+| `implement` | Implements work from a spec or set of tickets |
+| `tdd` | Test-driven development loop, red-green-refactor |
+| `code-review` | Reviews changes along Standards and Spec axes, in parallel sub-agents |
+| `pr` | PR body writing |
+| `triage` | Moves issues and PRs through triage states, writes agent-ready briefs |
+| `wayfinder` | Plans huge multi-session work as a shared decision-ticket map |
+| `research` | Investigates against high-trust primary sources, captures findings in the repo |
+| `diagnosing-bugs` | Diagnosis loop for hard bugs and regressions |
+| `handoff` | Compacts the conversation into a handoff doc for another agent |
+| `retro` | Session retrospective |
+| `writing-for-agents` | Writing documents for agents: skills, AGENTS.md edits |
+
+Plus ~20 more outside the engineering set (writing courses, Azure, lark suite, video tooling) — listed via `-l`.
+
+**Installed in jdev-crm (22 Dec):** setup-matt-pocock-skills, domain-modeling, grill-with-docs, codebase-design — assessments Safe/Low across the registry audits.
+
+**Phase mapping:** `tdd` at days 3–6 (billing engine) · `code-review` at the review gate · `pr` for handoffs · `to-spec` / `to-tickets` when planning in conversation · `wayfinder` for multi-session arcs.
+
 ## Reference docs
 
 - Zed instructions: https://zed.dev/docs/ai/instructions.md
