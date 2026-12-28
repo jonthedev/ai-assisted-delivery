@@ -42,6 +42,12 @@ What it is: [mattpocock/skills](https://github.com/mattpocock/skills) — Matt P
 
 **Some skills are manual-only:** `disable-model-invocation: true` in a skill's frontmatter hides it from auto-triggering; it stays available via the `/` menu. The jdev-crm copies of `grill-with-docs` and `setup-matt-pocock-skills` carry it — grilling is a deliberate act, setup runs once.
 
+**Running a grill session on your own work:**
+1. One-time per repo: run `/setup-matt-pocock-skills` — it wires the issue tracker, triage labels, and domain-doc locations the doc-writing skills assume. The sign it's already done: an `## Agent skills` block in the repo's AGENTS.md.
+2. Grill where you plan, not where you build — the point is to break the plan before code exists. In the Architect/Builder loop ([editors-and-agents.md](editors-and-agents.md)), that's the Architect lane.
+3. Invoke `/grilling`, or just say "grill me on <plan>" — it auto-triggers on grill phrases. Use `/grill-with-docs` when the answers should also land as ADRs and glossary entries.
+4. What arrives: numbered questions in dependency order, each with a recommended answer — it only asks what your previous answers unblocked. It looks up facts itself (sub-agents); the decisions stay yours. Done when nothing is silently assumed — confirm shared understanding before anyone acts on it.
+
 **The pipeline (how they chain):** setup configures → grilling/domain-modeling sharpen the plan → `to-spec` / `to-tickets` publish it → `implement-spec` / `tdd` implement it → `code-review` / `pr` deliver it.
 
 **Catalog (engineering set):**
@@ -72,7 +78,7 @@ What it is: [mattpocock/skills](https://github.com/mattpocock/skills) — Matt P
 
 Plus ~20 more outside the engineering set (writing courses, Azure, lark suite, video tooling) — listed via `-l`.
 
-**Installed in jdev-crm (22 Dec):** setup-matt-pocock-skills, domain-modeling, grill-with-docs, codebase-design — assessments Safe/Low across the registry audits. Gap found 28 Dec: `grilling` is missing, so `grill-with-docs` can't run its first step — repair with `npx skills add https://github.com/mattpocock/skills --skill grilling --agent zed -y` at the jdev-crm root, then update `.agents/skills/ATTRIBUTION.md` and route the new files through the usual `dev` PR flow.
+**Installed in jdev-crm (22 Dec):** setup-matt-pocock-skills, domain-modeling, grill-with-docs, codebase-design — assessments Safe/Low across the registry audits. Gap found and repaired 28 Dec: `grill-with-docs` was installed without `grilling`, so its first instruction called a skill that wasn't there — repaired with `npx skills add https://github.com/mattpocock/skills --skill grilling --agent zed -y` at the jdev-crm root, plus an `ATTRIBUTION.md` note.
 
 **Phase mapping:** `tdd` at days 3–6 (billing engine) · `code-review` at the review gate · `pr` for handoffs · `to-spec` / `to-tickets` when planning in conversation · `wayfinder` for multi-session arcs.
 
