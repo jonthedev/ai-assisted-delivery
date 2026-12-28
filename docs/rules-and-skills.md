@@ -32,9 +32,15 @@ The checks, in order:
 
 What it is: [mattpocock/skills](https://github.com/mattpocock/skills) — Matt Pocock's (Total TypeScript) engineering-skills collection, MIT licensed: 39 skills covering the planning → implementation → review → delivery pipeline. High-trust source: 357k GitHub stars, the most-installed skills repo on the registry, and the skills installed in jdev-crm assessed Safe/Low by the registry's security audits. His own framing: *"Skills for Real Engineers. Straight from my .agents directory. Not vibe coding"* — and he explicitly invites adaptation: *"Hack around with them. Make them your own."*
 
-**Install:** `npx skills add https://github.com/mattpocock/skills --skill <name> --agent zed -y` · **List without installing:** add `-l` · **Everything at once:** `--skill '*'` (don't — install per phase).
+**Install (at the repo root of the project you're equipping):** `npx skills add https://github.com/mattpocock/skills --skill <name> --agent zed -y` · **List without installing:** add `-l` · **Everything at once:** `--skill '*'` (don't — install per phase).
 
 **Prerequisite:** `setup-matt-pocock-skills` runs once per repo and configures the issue tracker, triage label vocabulary, and domain doc layout. The other skills build on it.
+
+**Dependencies travel by name:** skills in this suite call each other through the skill tool — `grill-with-docs` invokes `grilling` and `domain-modeling` — and those calls resolve by name across global and project-local scopes. Installing a subset can break the chain: jdev-crm's 22 Dec install took `grill-with-docs` without `grilling`, so its first instruction calls a skill that isn't there. Before installing a subset, read the SKILL.md body for skill-tool calls and install the full closure.
+
+**Per-repo is the default scope:** installing at the repo root keeps attribution, the per-repo `setup` config, and version drift traveling with that project. A personal-workflow skill can go global instead (`~/.agents/skills/`, available in every project) — but keep one canonical copy per skill name: the same name in both scopes has no documented resolution, so deliberate duplication is a coin flip.
+
+**Some skills are manual-only:** `disable-model-invocation: true` in a skill's frontmatter hides it from auto-triggering; it stays available via the `/` menu. The jdev-crm copies of `grill-with-docs` and `setup-matt-pocock-skills` carry it — grilling is a deliberate act, setup runs once.
 
 **The pipeline (how they chain):** setup configures → grilling/domain-modeling sharpen the plan → `to-spec` / `to-tickets` publish it → `implement-spec` / `tdd` implement it → `code-review` / `pr` deliver it.
 
@@ -66,7 +72,7 @@ What it is: [mattpocock/skills](https://github.com/mattpocock/skills) — Matt P
 
 Plus ~20 more outside the engineering set (writing courses, Azure, lark suite, video tooling) — listed via `-l`.
 
-**Installed in jdev-crm (22 Dec):** setup-matt-pocock-skills, domain-modeling, grill-with-docs, codebase-design — assessments Safe/Low across the registry audits.
+**Installed in jdev-crm (22 Dec):** setup-matt-pocock-skills, domain-modeling, grill-with-docs, codebase-design — assessments Safe/Low across the registry audits. Gap found 28 Dec: `grilling` is missing, so `grill-with-docs` can't run its first step — repair with `npx skills add https://github.com/mattpocock/skills --skill grilling --agent zed -y` at the jdev-crm root, then update `.agents/skills/ATTRIBUTION.md` and route the new files through the usual `dev` PR flow.
 
 **Phase mapping:** `tdd` at days 3–6 (billing engine) · `code-review` at the review gate · `pr` for handoffs · `to-spec` / `to-tickets` when planning in conversation · `wayfinder` for multi-session arcs.
 
