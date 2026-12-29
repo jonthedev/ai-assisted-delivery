@@ -13,6 +13,8 @@ How the agent behaves. Every tool has the same concepts under different names.
 
 The portable play: write your rules once in AGENTS.md. Zed reads it natively and Claude Code falls back to it, so one file serves both tools. A fill-in starting point lives in [AGENTS-GUIDE.md](../AGENTS-GUIDE.md). Zed also layers a personal instructions file on top (`~/.config/zed/AGENTS.md`); the project file wins on conflict.
 
+Skills are invoked, not always-on: pick one from the agent panel's `/` menu, or a message matching its description triggers it automatically — either way the agent loads that skill's SKILL.md and follows it. A skill is prompt content, not a script: nothing executes in a shell, and the only shell command in the system is the installer, which copies files.
+
 ## Vetting skills before installing
 
 A skill is prompt content your agent will execute. Treat installing one like installing a dependency from an unknown registry, because that is what it is.
@@ -36,11 +38,17 @@ What it is: [mattpocock/skills](https://github.com/mattpocock/skills) — Matt P
 
 **Prerequisite:** `setup-matt-pocock-skills` runs once per repo and configures the issue tracker, triage label vocabulary, and domain doc layout. The other skills build on it.
 
-**Dependencies travel by name:** skills in this suite call each other through the skill tool — `grill-with-docs` invokes `grilling` and `domain-modeling` — and those calls resolve by name across global and project-local scopes. Installing a subset can break the chain: jdev-crm's 22 Dec install took `grill-with-docs` without `grilling`, so its first instruction calls a skill that isn't there. Before installing a subset, read the SKILL.md body for skill-tool calls and install the full closure.
+**Dependencies travel by name:** skills in this suite call each other through the skill tool — `grill-with-docs` invokes `grilling` and `domain-modeling` — and those calls resolve by name across global and project-local scopes. Installing a subset can break the chain: jdev-crm's 22 Dec install took `grill-with-docs` without `grilling`, and the chain broke until the gap was found and repaired. Before installing a subset, read the SKILL.md body for skill-tool calls and install the full closure.
 
 **Per-repo is the default scope:** installing at the repo root keeps attribution, the per-repo `setup` config, and version drift traveling with that project. A personal-workflow skill can go global instead (`~/.agents/skills/`, available in every project) — but keep one canonical copy per skill name: the same name in both scopes has no documented resolution, so deliberate duplication is a coin flip.
 
 **Some skills are manual-only:** `disable-model-invocation: true` in a skill's frontmatter hides it from auto-triggering; it stays available via the `/` menu. The jdev-crm copies of `grill-with-docs` and `setup-matt-pocock-skills` carry it — grilling is a deliberate act, setup runs once.
+
+**Running a grill session on your own work:**
+1. One-time per repo: run `/setup-matt-pocock-skills` — it wires the issue tracker, triage labels, and domain-doc locations the doc-writing skills assume. The sign it's already done: an `## Agent skills` block in the repo's AGENTS.md.
+2. Grill where you plan, not where you build — the point is to break the plan before code exists. In the Architect/Builder loop ([editors-and-agents.md](editors-and-agents.md)), that's the Architect lane.
+3. Invoke `/grilling`, or just say "grill me on <plan>" — it auto-triggers on grill phrases. Use `/grill-with-docs` when the answers should also land as ADRs and glossary entries.
+4. What arrives: numbered questions in dependency order, each with a recommended answer — it only asks what your previous answers unblocked. It looks up facts itself (sub-agents); the decisions stay yours. Done when nothing is silently assumed — confirm shared understanding before anyone acts on it.
 
 **The pipeline (how they chain):** setup configures → grilling/domain-modeling sharpen the plan → `to-spec` / `to-tickets` publish it → `implement-spec` / `tdd` implement it → `code-review` / `pr` deliver it.
 
@@ -71,8 +79,6 @@ What it is: [mattpocock/skills](https://github.com/mattpocock/skills) — Matt P
 | `writing-for-agents` | Writing documents for agents: skills, AGENTS.md edits |
 
 Plus ~20 more outside the engineering set (writing courses, Azure, lark suite, video tooling) — listed via `-l`.
-
-**Installed in jdev-crm (22 Dec):** setup-matt-pocock-skills, domain-modeling, grill-with-docs, codebase-design — assessments Safe/Low across the registry audits. Gap found 28 Dec: `grilling` is missing, so `grill-with-docs` can't run its first step — repair with `npx skills add https://github.com/mattpocock/skills --skill grilling --agent zed -y` at the jdev-crm root, then update `.agents/skills/ATTRIBUTION.md` and route the new files through the usual `dev` PR flow.
 
 **Phase mapping:** `tdd` at days 3–6 (billing engine) · `code-review` at the review gate · `pr` for handoffs · `to-spec` / `to-tickets` when planning in conversation · `wayfinder` for multi-session arcs.
 
