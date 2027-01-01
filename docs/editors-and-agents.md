@@ -54,6 +54,16 @@ Why two profiles instead of one do-everything agent: capability matches intent. 
 
 **Thread naming:** the 🔨 Builder 🟢 thread implements; the 📐 Architect 🔵 thread plans and reviews. The emoji prefix tells you which lane a thread is in at a glance.
 
+### The stale buffer trap (2027-01)
+
+When git or a script rewrites a file outside the editor — a branch checkout, a terminal-side edit — the editor keeps showing its old buffer. Agent file tools that read through the editor then serve stale content while terminal tools serve the disk: two tools, one file, two truths. Worst case, the editor auto-saves the stale buffer back over a fix that was already verified on disk, and the fix silently misses the commit. This cost jdev-crm a full session during the stage-1 shadcn merge.
+
+Rules that came out of it:
+
+- When terminal and editor tools disagree about a file, stop debugging git — an editor buffer is stale. Verify from the terminal (`grep`, `git hash-object`), edit terminal-side, and reload the tab (Revert File) before trusting it again.
+- A branch switch invalidates every open buffer. Re-read changed files from disk before any edit or handoff that depends on them.
+- Before committing agent work, review the actual staged bytes (`git diff --cached --stat` plus targeted checks) — never commit against assumed content. This gate is what catches the clobber.
+
 ## Cursor
 
 Docs: https://docs.cursor.com/
