@@ -58,6 +58,11 @@ And the rule that makes the fence trustworthy:
 
 **Why the fence lives in tooling:** agents generate code fast, and fast generation makes fast mistakes. Prose rules set expectations; they do not stop actions. Branch protection does. That is also why rule 1 in this guide puts machine-checkable rules in tooling and leaves these files for judgment: the process defines the floor, tooling enforces it, and judgment defines the ceiling.
 
+**Runbooks rot when branch rules tighten.** Required status checks apply per commit: a branch that requires a green CI run rejects every direct push whose exact commit has not passed it — even one whose content is already fully merged. A runbook written under permissive rules fails silently the first time it is exercised under strict ones, and the failure surfaces as the agent handing over commands that get rejected. Two habits keep them honest:
+
+- Prefer PR-shaped steps in any workflow that would push to a protected branch. A sync PR (`main` → `dev` after a squash release, for example) runs the checks itself and enforces the wait — the merge button stays disabled until green, so nobody babysits CI by hand. GitHub still opens the PR when the content is already merged: the diff is computed against the stale merge-base, so it shows the release, and merging restores the ancestry.
+- When branch rules change, re-read the documented workflows and re-verify every step that pushes directly. The breakage is invisible until the first real run.
+
 ## Maintenance
 
 - The scenarios are the canonical content; this guide explains them. Universal lessons get promoted back into the scenarios, and into this guide when they change the reasoning.
